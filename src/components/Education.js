@@ -120,25 +120,28 @@ const Education = () => {
                   <h3 className="edu-degree">{edu.degree}</h3>
                   <h4 className="edu-institution">{edu.institution}</h4>
 
-                  <div className="edu-details-grid">
-                    <div className="edu-details-col edu-milestones-col">
-                      <h5 className="edu-details-title">
-                        <Award size={14} /> Key Milestones
-                      </h5>
-                      <ul className="edu-milestone-list">
-                        {edu.milestones.map((milestone, mIdx) => (
-                          <li key={mIdx}>{milestone}</li>
-                        ))}
-                      </ul>
-                    </div>
+                  <details className="edu-more">
+                    <summary>Milestones and coursework</summary>
+                    <div className="edu-details-grid">
+                      <div className="edu-details-col edu-milestones-col">
+                        <h5 className="edu-details-title">
+                          <Award size={14} /> Key Milestones
+                        </h5>
+                        <ul className="edu-milestone-list">
+                          {edu.milestones.map((milestone, mIdx) => (
+                            <li key={mIdx}>{milestone}</li>
+                          ))}
+                        </ul>
+                      </div>
 
-                    <div className="edu-details-col">
-                      <h5 className="edu-details-title">
-                        <BookOpen size={14} /> Key Learnings
-                      </h5>
-                      <p className="edu-learnings-text">{edu.learnings}</p>
+                      <div className="edu-details-col">
+                        <h5 className="edu-details-title">
+                          <BookOpen size={14} /> Key Learnings
+                        </h5>
+                        <p className="edu-learnings-text">{edu.learnings}</p>
+                      </div>
                     </div>
-                  </div>
+                  </details>
                 </div>
               </div>
             </div>

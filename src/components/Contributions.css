@@ -258,487 +258,107 @@
   box-shadow: 0 4px 12px rgba(139, 92, 246, 0.25);
 }
 
-/* Sub-section Header */
-.contributions-sub-title {
+.profile-directory {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 32px;
+  margin-top: clamp(56px, 6vw, 88px);
+}
+
+.profile-directory h3 {
+  margin: 0;
+  padding-top: 26px;
   font-size: var(--fs-h2);
   font-weight: var(--fw-title);
-  color: var(--text-primary);
-  margin-bottom: 28px;
-  position: relative;
   letter-spacing: var(--ls-title);
   line-height: var(--lh-title);
-  margin-top: 50px;
 }
 
-.contributions-sub-title::after {
-  content: '';
-  position: absolute;
-  bottom: -8px;
-  left: 0;
-  width: 30px;
-  height: 3px;
-  background: var(--accent-blue);
-  border-radius: 2px;
+.profile-directory ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-color);
 }
 
-/* Other Platforms Grid */
-.other-platforms-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  width: 100%;
-}
-
-.platform-profile-card {
-  display: flex;
-  flex-direction: column;
-  padding: 0 24px 24px 24px;
-  background: var(--bg-primary);
-  border: 1px solid var(--border-color);
-  border-radius: 16px;
-  position: relative;
-  transition: var(--transition-bounce);
-  overflow: hidden;
-  /* MODIFICATION: Align layout using Flexbox column flow to dynamically enforce equal heights */
-  height: 100%;
-  box-sizing: border-box;
-}
-
-.platform-profile-card:hover {
-  border-color: var(--border-hover);
-  box-shadow: 0 12px 35px rgba(9, 9, 11, 0.05);
-}
-
-/* Custom platform banners */
-.platform-card-banner {
-  height: 76px;
-  width: calc(100% + 48px);
-  margin-left: -24px;
-  margin-right: -24px;
+.profile-directory li {
   border-bottom: 1px solid var(--border-color);
-  margin-bottom: 15px;
 }
 
-.linkedin-banner {
-  background-color: #f3f6f8;
-  position: relative;
-}
-
-.google-banner {
-  background-color: #f8f9fa;
-  position: relative;
-}
-
-.amd-banner {
-  background-color: #f4f4f5;
-  position: relative;
-}
-
-.banner-logo-img {
-  position: absolute;
-  right: 18px;
-  top: 50%;
-  transform: translateY(-50%);
-  height: 32px;
-  width: auto;
-  object-fit: contain;
-  opacity: 0.9;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  pointer-events: none;
-}
-
-.platform-profile-card:hover .banner-logo-img {
-  opacity: 1;
-  transform: translateY(-50%) scale(1.05);
-}
-
-.platform-card-header {
-  display: flex;
-  gap: 14px;
+.profile-directory a {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  gap: 24px;
   align-items: center;
-  margin-top: -27px; /* pull up to overlap banner centered */
-  margin-bottom: 20px;
-  position: relative;
-  z-index: 1;
+  padding: 28px 6px;
+  color: var(--text-secondary);
+  font-size: var(--fs-body-sm);
+  line-height: 1.6;
+  text-decoration: none;
 }
 
-/* Avatar layout for LinkedIn Card */
-.platform-avatar-wrapper {
-  position: relative;
-  /* MODIFICATION: Adjusted avatar dimension to 54px to match the standardized icon wrappers for vertical alignment */
-  width: 54px;
-  height: 54px;
-  flex-shrink: 0;
-}
-
-.platform-avatar {
+.profile-directory img {
   width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  border: 3px solid var(--bg-primary);
-  object-fit: cover;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  height: 36px;
+  object-fit: contain;
 }
 
-.platform-icon-badge {
-  position: absolute;
-  bottom: -2px;
-  right: -2px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--bg-primary);
-  border: 1.5px solid var(--border-color);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+.profile-directory strong {
+  display: block;
+  color: var(--text-primary);
+  font-size: var(--fs-h4);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  margin-bottom: 6px;
 }
 
-.linkedin-icon-badge {
-  border-color: #0077b5;
-}
-
-.google-icon-badge {
-  border-color: #4285f4;
-}
-
-.amd-icon-badge {
-  border-color: #ed1c24;
-}
-
-.platform-icon-badge svg {
-  width: 12px;
-  height: 12px;
-}
-
-/* Custom Icon Wrappers for Google and AMD */
-.platform-icon-wrapper {
-  /* MODIFICATION: Standardized dimension to 54px to match the avatar wrapper for perfect horizontal alignment */
-  width: 54px;
-  height: 54px;
-  border-radius: 12px;
-  background: var(--bg-primary);
-  border: 2px solid var(--border-color);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-  box-sizing: border-box;
-}
-
-.google-icon-wrapper {
-  border-color: #4285f4;
-}
-
-.amd-icon-wrapper {
-  border-color: #ed1c24;
-}
-
-.text-linkedin { color: #0077b5; }
-.text-google { color: #4285f4; }
-.text-amd { color: #ed1c24; }
-
-.platform-meta {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.platform-tag {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label-sm);
-  font-weight: var(--fw-medium);
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: var(--ls-label);
+.profile-arrow {
+  font-size: 1.45rem;
   line-height: 1;
 }
 
-.platform-title {
-  font-size: var(--fs-h5);
-  font-weight: var(--fw-medium);
-  letter-spacing: var(--ls-heading);
-  color: var(--text-primary);
-  margin-top: 6px;
-  line-height: 1.2;
+.profile-directory a:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
-.platform-subtitle {
-  font-size: var(--fs-meta);
-  color: var(--text-secondary);
-  margin-top: 2px;
-  font-weight: var(--fw-body);
+@media (prefers-reduced-motion: no-preference) {
+  .profile-arrow {
+    transition: transform 200ms ease;
+  }
+
+  .profile-directory a:is(:hover, :focus-visible) .profile-arrow {
+    transform: translate(3px, -3px);
+  }
 }
 
-/* Platform Stats Row */
-.platform-stats-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  background: var(--bg-secondary);
-  border-radius: 10px;
-  padding: 10px;
-  margin-bottom: 20px;
-  border: 1px solid var(--border-color);
+@media (max-width: 920px) {
+  .profile-directory {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .profile-directory h3 {
+    padding-top: 0;
+  }
 }
 
-/* Stats row at the bottom slot, standardized to 62px height */
-.platform-stats-row.linkedin-stats {
-  height: 62px;
-  box-sizing: border-box;
-  margin-bottom: 20px;
-  align-content: center;
-}
+@media (max-width: 600px) {
+  .profile-directory a {
+    grid-template-columns: 26px 1fr auto;
+    align-items: start;
+    gap: 14px;
+    padding: 24px 0;
+  }
 
-/* MODIFICATION: Standardized height of Google stats row at the lower slot position */
-.platform-stats-row.google-stats {
-  height: 62px;
-  box-sizing: border-box;
-  margin-bottom: 20px;
-  align-content: center;
-}
+  .profile-directory img {
+    height: 26px;
+  }
 
-/* MODIFICATION: Standardized height of AMD stats row at the lower slot position */
-.platform-stats-row.amd-stats {
-  height: 62px;
-  box-sizing: border-box;
-  margin-bottom: 20px;
-  align-content: center;
-}
-
-.platform-stat-cell {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.platform-stat-val {
-  font-size: var(--fs-body-sm);
-  font-weight: var(--fw-medium);
-  color: var(--text-primary);
-  font-family: var(--font-mono);
-}
-
-.platform-stat-lbl {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label-sm);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  font-weight: var(--fw-medium);
-  margin-top: 2px;
-}
-
-.platform-desc {
-  font-size: var(--fs-meta);
-  line-height: var(--lh-body);
-  color: var(--text-secondary);
-  margin-bottom: 18px;
-  /* MODIFICATION: Added min-height to ensure description blocks occupy the exact same height regardless of length differences */
-  min-height: 74px;
-  box-sizing: border-box;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* Skills tags at the top slot, standardized to 82px height with container background */
-.linkedin-skills-tags {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 18px;
-  justify-content: center;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  padding: 12px;
-  border-radius: 10px;
-  height: 82px;
-  box-sizing: border-box;
-  align-items: center;
-}
-
-.skill-tag {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label-sm);
-  font-weight: var(--fw-medium);
-  background: rgba(0, 119, 181, 0.04);
-  border: 1px solid rgba(0, 119, 181, 0.12);
-  color: #0077b5;
-  padding: 3px 8px;
-  border-radius: 4px;
-}
-
-/* Google Badges Showcase widget */
-.google-badges-showcase {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 20px;
-  justify-content: space-between;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  padding: 12px;
-  border-radius: 10px;
-  /* MODIFICATION: Standardized height to align with LinkedIn stats row and AMD metrics widget */
-  height: 82px;
-  box-sizing: border-box;
-  margin-bottom: 18px;
-  align-items: center;
-}
-
-.google-badge-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  flex: 1;
-}
-
-.badge-circle {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-size: var(--fs-label-sm);
-  font-weight: var(--fw-medium);
-  color: white;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
-}
-
-.google-badge-item.gcp .badge-circle { background-color: #4285f4; }
-.google-badge-item.ml .badge-circle { background-color: #e87114; }
-.google-badge-item.firebase .badge-circle { background-color: #fbbc05; color: #121212; }
-.google-badge-item.android .badge-circle { background-color: #34a853; }
-
-.badge-label {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label-sm);
-  letter-spacing: 0.02em;
-  color: var(--text-secondary);
-  font-weight: var(--fw-medium);
-  text-align: center;
-}
-
-/* AMD GPU Performance Metric Widget */
-.amd-gpu-metrics {
-  background: rgba(237, 28, 36, 0.02);
-  border: 1px solid rgba(237, 28, 36, 0.08);
-  border-radius: 10px;
-  padding: 12px 14px;
-  margin-bottom: 20px;
-  /* MODIFICATION: Standardized height to align with LinkedIn stats row and Google badges showcase */
-  height: 82px;
-  box-sizing: border-box;
-  margin-bottom: 18px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.metric-header {
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: var(--fs-label-sm);
-  font-weight: var(--fw-medium);
-  letter-spacing: 0.04em;
-  color: var(--text-primary);
-  margin-bottom: 6px;
-}
-
-.metric-val {
-  color: #ed1c24;
-  font-family: var(--font-mono);
-}
-
-.metric-bar-container {
-  height: 5px;
-  background: var(--bg-secondary);
-  border-radius: 3px;
-  overflow: hidden;
-  margin-bottom: 6px;
-  border: 1px solid var(--border-color);
-}
-
-.metric-bar-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #ed1c24, #f35f22);
-  border-radius: 3px;
-}
-
-.metric-labels {
-  display: flex;
-  justify-content: space-between;
-  font-size: var(--fs-label-sm);
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-}
-
-.platform-impact-box {
-  border-top: 1px solid var(--border-color);
-  padding-top: 14px;
-  /* MODIFICATION: Push impact section and visit profile buttons to the bottom using auto margin */
-  margin-top: auto;
-  margin-bottom: 20px;
-  /* MODIFICATION: Standardized min-height to ensure consistent vertical space across all cards */
-  min-height: 64px;
-  box-sizing: border-box;
-}
-
-.platform-impact-tag {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label-sm);
-  font-weight: var(--fw-medium);
-  text-transform: uppercase;
-  color: var(--text-muted);
-  letter-spacing: var(--ls-label);
-  display: block;
-  margin-bottom: 6px;
-}
-
-.platform-impact-text {
-  font-size: var(--fs-meta);
-  line-height: var(--lh-body);
-  color: var(--text-primary);
-  font-weight: var(--fw-body);
-}
-
-.platform-visit-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  width: 100%;
-  background: var(--bg-secondary);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  font-size: var(--fs-body-sm);
-  font-weight: var(--fw-medium);
-  letter-spacing: -0.005em;
-  text-transform: none;
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid var(--border-color);
-  transition: var(--transition-smooth);
-}
-
-.platform-visit-btn:hover {
-  background: var(--text-primary);
-  color: var(--bg-primary);
-  border-color: var(--text-primary);
-}
-
-/* Responsiveness */
-@media (max-width: 1024px) {
-  .other-platforms-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .profile-directory strong {
+    font-size: var(--fs-h5);
   }
 }
 
@@ -766,61 +386,6 @@
   }
 }
 
-@media (max-width: 768px) {
-  .other-platforms-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  
-  .platform-profile-card {
-    height: auto;
-    padding: 0 20px 20px 20px;
-  }
-
-  .platform-card-banner {
-    width: calc(100% + 40px);
-    margin-left: -20px;
-    margin-right: -20px;
-    height: 60px;
-  }
-
-  .platform-card-header {
-    margin-top: -24px;
-    margin-bottom: 16px;
-  }
-
-  .linkedin-skills-tags,
-  .google-badges-showcase,
-  .amd-gpu-metrics {
-    height: auto;
-    min-height: auto;
-    margin-bottom: 16px;
-    padding: 14px;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .platform-desc {
-    display: none;
-  }
-
-  .platform-stats-row.linkedin-stats,
-  .platform-stats-row.google-stats,
-  .platform-stats-row.amd-stats {
-    height: auto;
-    min-height: auto;
-    margin-bottom: 16px;
-    padding: 12px 8px;
-  }
-
-  .platform-impact-box {
-    min-height: auto;
-    height: auto;
-    margin-bottom: 16px;
-    padding-top: 12px;
-  }
-}
-
 @media (max-width: 480px) {
   .github-quick-stats {
     grid-template-columns: repeat(2, 1fr);
@@ -838,4 +403,10 @@
     width: 100%;
     justify-content: center;
   }
+}
+
+.github-refresh-note {
+  padding: 0 24px 16px;
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
 }

@@ -1,66 +1,23 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Mail, ArrowRight, Download } from 'lucide-react';
 import { Github, Linkedin } from './BrandIcons';
 import './Hero.css';
 
 const Hero = () => {
-  const [typedName, setTypedName] = useState('');
-  const [typedTitle, setTypedTitle] = useState('');
-  const [phase, setPhase] = useState('typing-name');
-
-  useEffect(() => {
-    const nameStr = "Kanishkar R";
-    const titleStr = "Software Developer & AI Engineer";
-    
-    let nameIdx = 0;
-    let titleIdx = 0;
-    
-    const nameInterval = setInterval(() => {
-      if (nameIdx < nameStr.length) {
-        setTypedName(nameStr.substring(0, nameIdx + 1));
-        nameIdx++;
-      } else {
-        clearInterval(nameInterval);
-        setPhase('typing-title');
-        
-        const titleInterval = setInterval(() => {
-          if (titleIdx < titleStr.length) {
-            setTypedTitle(titleStr.substring(0, titleIdx + 1));
-            titleIdx++;
-          } else {
-            clearInterval(titleInterval);
-            setPhase('done');
-          }
-        }, 50);
-      }
-    }, 80);
-
-    return () => {
-      clearInterval(nameInterval);
-    };
-  }, []);
-
   return (
     <section id="home" className="hero-section centered-hero">
       <div className="hero-text-content centered">
 
-        <h1 className="hero-name stagger-in-2">
-          {typedName}
-          {phase === 'typing-name' && <span className="typing-cursor">_</span>}
-        </h1>
-
-        <h2 className="hero-title stagger-in-3">
-          {typedTitle}
-          {phase === 'typing-title' && <span className="typing-cursor">_</span>}
-        </h2>
+        <h1 className="hero-name">Kanishkar R</h1>
+        <h2 className="hero-title stagger-in-3">Software Developer & AI Engineer</h2>
 
         <p className="hero-intro stagger-in-4">
-          Building clean, high-performance web systems and developer-focused utilities. Specialized in full-stack engineering, workflow automations, and building intelligent services using Gemini AI.
+          I’m a developer based in Salem, Tamil Nadu. I build AI assistants and mobile apps, from a flight research prototype to an expense tracker that works offline.
         </p>
 
         <div className="hero-actions stagger-in-5">
-          <a href="#contact" className="hero-btn-primary">
-            Get In Touch <ArrowRight size={16} />
+          <a href="#projects" className="hero-btn-primary">
+            Explore my work <ArrowRight size={16} />
           </a>
           <a 
             href={process.env.PUBLIC_URL + "/Kanishkar_R Resume.pdf"} 
@@ -78,6 +35,7 @@ const Hero = () => {
           <a href="https://www.linkedin.com/in/kanishkar42/" target="_blank" rel="noopener noreferrer" className="social-pill" aria-label="LinkedIn">
             <Linkedin size={16} /> <span>LinkedIn</span>
           </a>
+          <a href="#contact" className="social-pill">Get In Touch</a>
           <a href="mailto:kanew.gdg@gmail.com" className="social-pill" aria-label="Email">
             <Mail size={16} /> <span>Email</span>
           </a>

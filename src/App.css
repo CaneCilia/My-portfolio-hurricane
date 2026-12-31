@@ -203,3 +203,31 @@
 }
 
 
+
+.home-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 64px 20px;
+  text-align: center;
+  border-top: 1px solid var(--border-color);
+}
+
+.home-contact h2 { margin: 0; }
+.home-contact a:last-child:hover { text-decoration: underline; }
+
+.main-content section[id] { scroll-margin-top: 80px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-section .hero-text-content > * {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .scroll-top-btn { display: none; }
+}

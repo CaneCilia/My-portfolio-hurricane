@@ -19,7 +19,7 @@ import './App.css';
 
 function App() {
   const [currentPage, setCurrentPage] = useState(() => {
-    if (window.location.hash === '#more-projects') return 'more-projects';
+    if (window.location.hash.split('/')[0] === '#more-projects') return 'more-projects';
     return window.location.hash === '#contact' ? 'contact' : 'portfolio';
   });
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -30,9 +30,9 @@ function App() {
     };
 
     const handleHashChange = () => {
-      if (window.location.hash === '#more-projects') {
+      if (window.location.hash.split('/')[0] === '#more-projects') {
         setCurrentPage('more-projects');
-        window.scrollTo(0, 0);
+        if (window.location.hash === '#more-projects') window.scrollTo(0, 0);
       } else if (window.location.hash === '#contact') {
         setCurrentPage('contact');
         window.scrollTo(0, 0);
@@ -114,25 +114,25 @@ function App() {
         ) : (
           <>
             <Hero />
-            
-            <About />
-            
-            <Education />
+            <Projects />
             <Internships />
-            <Contributions />
-            
+            <About />
             <div className="skills-group-wrapper">
               <Skills />
-              <Certifications onViewAll={() => setCurrentPage('certifications')} />
             </div>
-            
-            <Projects />
-
+            <ResearchPublications />
+            <Contributions />
+            <Education />
+            <Certifications onViewAll={() => setCurrentPage('certifications')} />
             <div className="journey-group-wrapper">
               <EventOrganizing />
             </div>
-            
-            <ResearchPublications />
+            <div className="home-contact">
+              <h2 className="section-title">Get in touch</h2>
+              <p>Have a project in mind or a role to discuss?</p>
+              <a className="hero-btn-primary" href="#contact">Send me a message <Mail size={16} /></a>
+              <a href="mailto:kanew.gdg@gmail.com">kanew.gdg@gmail.com</a>
+            </div>
           </>
         )}
       </main>

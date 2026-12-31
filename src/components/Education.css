@@ -385,3 +385,13 @@
     padding: 0;
   }
 }
+
+.edu-more summary {
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.edu-more[open] .edu-details-grid { display: grid; margin-top: 18px; }
+@media (max-width: 768px) {
+  .edu-more .edu-details-grid { grid-template-columns: 1fr; }
+}

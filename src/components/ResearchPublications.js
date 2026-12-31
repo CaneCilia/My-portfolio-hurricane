@@ -41,9 +41,9 @@ const ResearchPublications = () => {
       <div className="glow-orb glow-orb-blue" style={{ right: "10%", bottom: "20%", opacity: 0.12 }} />
 
       <div className="section-header">
-        <h2 className="section-title">Research Publications</h2>
+        <h2 className="section-title">Research Presentations</h2>
         <p className="section-subtitle">
-          Peer-reviewed international conference papers detailing contributions in Agentic AI, RAG, and deep learning systems.
+          Conference presentations on aviation assistance and retail demand forecasting.
         </p>
       </div>
 
