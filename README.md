@@ -1,3 +1,22 @@
+# Portfolio contact form
+
+The contact page posts to `/api/contact`. Vercel runs the function in
+`api/contact.js`. For local development, `npm start` mounts the same handler
+through `src/setupProxy.js`. A static copy of the build alone cannot send mail.
+
+1. Set `RESEND_API_KEY` in Vercel. For local testing, put the key in
+   the ignored `.env.local` file and restart the development server.
+2. The default test sender is `onboarding@resend.dev`. It requires
+   `kanew.gdg@gmail.com` to be the Resend account email. For production,
+   set `CONTACT_FROM_EMAIL` to an address on your verified sending domain.
+3. Keep both settings server-side. Never prefix them with `REACT_APP_`.
+4. Redeploy and submit a test message from the homepage. Confirm that
+   `kanew.gdg@gmail.com` receives it and that Reply addresses the visitor.
+
+An accepted message means Resend returned a message ID. Inbox delivery can
+still fail. Check the provider's delivery logs for bounces. If the request
+fails, the page preserves the draft and offers a direct email link.
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).

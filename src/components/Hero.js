@@ -40,23 +40,6 @@ const Hero = () => {
     };
   }, []);
 
-  const handleScrollToContact = (e) => {
-    e.preventDefault();
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      const offset = 80;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = contactSection.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
-  };
-
-
   return (
     <section id="home" className="hero-section centered-hero">
       <div className="hero-text-content centered">
@@ -76,7 +59,7 @@ const Hero = () => {
         </p>
 
         <div className="hero-actions stagger-in-5">
-          <a href="#contact" onClick={handleScrollToContact} className="hero-btn-primary">
+          <a href="#contact" className="hero-btn-primary">
             Get In Touch <ArrowRight size={16} />
           </a>
           <a 
