@@ -7,7 +7,7 @@ import './Projects.css';
 
 const categories = ['All', 'Agentic AI', 'Generative AI', 'Machine Learning', 'Computer Vision'];
 
-const projectsData = [
+const featuredProjects = [
   {
     id: 'nordo',
     title: 'AI Powered Flight Assistant for NORDO Aviation',
@@ -151,6 +151,96 @@ const projectsData = [
     process: ['Dataset Preparation', 'YOLO Training', 'Feature Extraction', 'BiLSTM Training', 'Evaluation'],
   },
 ];
+
+const moreProjects = [
+  {
+    id: 'elvio-card',
+    title: 'Elvio Card',
+    category: 'Mobile',
+    preview: 'wallet',
+    year: '2026',
+    role: 'Desktop & Mobile Development',
+    tagline: 'A wallet preview for Windows and mobile.',
+    desc: 'Search six fictional wallet records, filter them by category and open a card to see its details. The Windows preview also includes a test vault for encrypted notes.',
+    technologies: ['C#', 'React Native', 'Expo', 'JSON'],
+    github: 'https://github.com/CaneCilia/Elvio-Card',
+    architecture: 'The Windows and React Native previews read the same sample records from a shared JSON file. The Windows app stores test notes separately under the current Windows account.',
+    features: ['Search and category filters', 'Expandable records', 'Windows test vault'],
+    challenges: 'Let people explore the wallet without entering personal information.',
+    solution: 'The preview uses fictional records and resets the search and selection when it closes. The separate test vault is for made-up notes only.',
+    process: ['View samples', 'Filter records', 'Select a card', 'Expand details'],
+  },
+  {
+    id: 'eleven-expense',
+    title: 'ElevenExpense Tracker',
+    category: 'Mobile',
+    preview: 'expenses',
+    year: '2026',
+    role: 'Mobile Development',
+    tagline: 'Track spending even when your phone is offline.',
+    desc: 'A personal finance app in development for recording income and expenses, managing budgets and reviewing spending.',
+    technologies: ['React Native', 'Expo', 'SQLite', 'Zustand', 'Zod'],
+    github: 'https://github.com/CaneCilia/ElevenExpense-Tracker',
+    architecture: 'The React Native app runs with Expo and stores financial records locally in SQLite. Zustand manages application state and React Navigation connects the screens.',
+    features: ['Income and expense entries', 'Budget management', 'Offline spending review'],
+    challenges: 'Record a purchase at the point of sale even when connectivity is unreliable.',
+    solution: 'Save transactions on the device so entries remain available for review offline.',
+    process: ['Record income', 'Set a budget', 'Log expenses', 'Review spending'],
+  },
+  {
+    id: 'dayframe',
+    title: 'DayFrame',
+    category: 'Mobile',
+    preview: 'journal',
+    year: '2026',
+    role: 'Mobile Development',
+    tagline: 'One photo for each day.',
+    desc: 'A daily photo journal that keeps a timeline on your phone. Search a few words from a caption to find a memory.',
+    technologies: ['TypeScript', 'Expo', 'SQLite', 'FTS5'],
+    github: 'https://github.com/CaneCilia/DayFrame-Momentary-app',
+    architecture: 'The Expo app saves journal entries in a local SQLite database. An FTS5 index lets the app search captions on the device.',
+    features: ['Daily photo entries', 'Chronological timeline', 'Full-text caption search'],
+    challenges: 'Finding an older entry when you remember the moment but forget the date.',
+    solution: 'Caption search offers a second way to browse the timeline, even offline.',
+    process: ['Capture', 'Caption', 'Save locally', 'Search'],
+  },
+  {
+    id: 'landone',
+    title: 'Soil Health & Crop Recommendations',
+    category: 'Machine Learning',
+    preview: 'soil',
+    year: '2026',
+    role: 'Prototype Development',
+    tagline: 'From a soil photo to a shortlist of crops.',
+    desc: 'A Gradio prototype that combines soil image analysis with local growing conditions and explains each crop suggestion.',
+    technologies: ['Python', 'Gradio'],
+    github: 'https://github.com/CaneCilia/Landone-A-Soil-Crop-prediction-classification',
+    architecture: 'The interface accepts a soil photo for classification and displays estimated soil properties. Users add temperature, humidity and plot size before requesting crop suggestions.',
+    features: ['Soil type prediction', 'Environmental inputs', 'Reasons for each suggestion'],
+    challenges: 'A photo alone leaves out the climate and size of the plot.',
+    solution: 'Collect growing conditions separately and present soil properties as estimates.',
+    process: ['Upload image', 'Estimate properties', 'Add conditions', 'Review crops'],
+  },
+  {
+    id: 'mask',
+    title: 'Real-Time Face Mask Detection',
+    category: 'Computer Vision',
+    preview: 'mask',
+    year: '2024',
+    role: 'Computer Vision Lab',
+    tagline: 'Classifying faces in images and video.',
+    desc: 'A college lab project that uses OpenCV to locate faces and a neural network to classify whether each person is wearing a mask.',
+    technologies: ['Python', 'TensorFlow', 'OpenCV', 'MobileNetV2', 'Streamlit'],
+    github: 'https://github.com/CaneCilia/Face-Mask-Prediction-DL-Project-2024',
+    architecture: 'OpenCV detects faces in each frame. The classifier uses transfer learning with MobileNetV2 to predict mask presence for individual face regions.',
+    features: ['Still image analysis', 'Live video processing', 'Face-level classification'],
+    challenges: 'Background details can distract a classifier working on an entire frame.',
+    solution: 'Locate faces first and run classification on each detected region.',
+    process: ['Read frame', 'Detect faces', 'Crop regions', 'Classify'],
+  },
+];
+
+const moreCategories = ['All', ...new Set(moreProjects.map(project => project.category))];
 
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
@@ -339,7 +429,7 @@ const SystemCard = ({ project, index, order, span, onOpen, registerRef }) => {
             >
               <Github size={15} />
             </a>
-            <a
+            {project.live && <a
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
@@ -347,7 +437,7 @@ const SystemCard = ({ project, index, order, span, onOpen, registerRef }) => {
               aria-label={`${project.title} live demo`}
             >
               <ExternalLink size={15} />
-            </a>
+            </a>}
           </span>
         </footer>
       </div>
@@ -520,9 +610,9 @@ const CaseView = ({ project, index, originEl, onClose }) => {
               <a className="case-btn" href={project.github} target="_blank" rel="noopener noreferrer">
                 <Github size={15} /> REPOSITORY <span className="open-arrow">→</span>
               </a>
-              <a className="case-btn case-btn-solid" href={project.live} target="_blank" rel="noopener noreferrer">
+              {project.live && <a className="case-btn case-btn-solid" href={project.live} target="_blank" rel="noopener noreferrer">
                 <ExternalLink size={15} /> LIVE DEMO <span className="open-arrow">→</span>
-              </a>
+              </a>}
             </footer>
           </div>
         </div>
@@ -532,7 +622,9 @@ const CaseView = ({ project, index, originEl, onClose }) => {
   );
 };
 
-const Projects = () => {
+const Projects = ({ more = false, onBack }) => {
+  const projectsData = more ? moreProjects : featuredProjects;
+  const indexOf = project => projectsData.indexOf(project) + (more ? featuredProjects.length : 0);
   const [activeCategory, setActiveCategory] = useState('All');
   const [active, setActive] = useState(null);
   const [sectionRef, revealed] = useReveal(0.08);
@@ -544,7 +636,7 @@ const Projects = () => {
 
   const filtered = useMemo(
     () => (activeCategory === 'All' ? projectsData : projectsData.filter((p) => p.category === activeCategory)),
-    [activeCategory]
+    [activeCategory, projectsData]
   );
 
   const spans = useMemo(() => computeSpans(filtered.length), [filtered.length]);
@@ -570,16 +662,19 @@ const Projects = () => {
     setActive({ project, el });
   }, []);
 
-  const activeIndex = active ? projectsData.findIndex((p) => p.id === active.project.id) : -1;
+  const activeIndex = active ? indexOf(active.project) : -1;
 
   return (
-    <section id="projects" className={`projects-section ${revealed ? 'is-revealed' : ''}`} ref={sectionRef}>
+    <section id={more ? "more-projects" : "projects"} className={`projects-section ${revealed ? 'is-revealed' : ''}`} ref={sectionRef}>
       <div className="projects-header">
-        <span className="projects-eyebrow">SELECTED WORK</span>
-        <h2 className="projects-title">Systems I have built</h2>
+        {more ? (
+          <button className="case-btn projects-back" onClick={onBack}><ArrowLeft size={16} /> Back to projects</button>
+        ) : <span className="projects-eyebrow">SELECTED WORK</span>}
+        <h2 className="projects-title">{more ? 'More projects' : 'Systems I have built'}</h2>
         <p className="projects-subtitle">
-          Applied AI systems — from agentic orchestration and retrieval pipelines to predictive models and
-          computer vision. Open a case to read the architecture behind it.
+          {more
+            ? 'Explore wallet, budgeting and photo journal apps alongside experiments in agriculture and computer vision. Open a case to see how it works.'
+            : 'Applied AI systems — from agentic orchestration and retrieval pipelines to predictive models and computer vision. Open a case to read the architecture behind it.'}
         </p>
         <div className="projects-count">
           <span className="count-num">{String(count).padStart(2, '0')}</span>
@@ -593,7 +688,7 @@ const Projects = () => {
           style={{ transform: `translateX(${indicator.left}px)`, width: `${indicator.width}px` }}
           aria-hidden="true"
         />
-        {categories.map((cat) => (
+        {(more ? moreCategories : categories).map((cat) => (
           <button
             key={cat}
             ref={(node) => {
@@ -614,7 +709,7 @@ const Projects = () => {
           <SystemCard
             key={project.id}
             project={project}
-            index={projectsData.findIndex((p) => p.id === project.id)}
+            index={indexOf(project)}
             order={idx}
             span={spans[idx]}
             onOpen={openCase}
@@ -622,6 +717,14 @@ const Projects = () => {
           />
         ))}
       </div>
+
+      {!more && (
+        <div className="projects-more">
+          <a className="case-btn case-btn-solid" href="#more-projects">
+            Show More <span className="open-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      )}
 
       {active && (
         <CaseView

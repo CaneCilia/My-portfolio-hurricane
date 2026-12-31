@@ -1605,3 +1605,105 @@
     max-height: 60px;
   }
 }
+
+.projects-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+#more-projects {
+  padding-top: 112px;
+}
+
+.projects-back {
+  margin-bottom: 24px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.project-diagram,
+.project-diagram span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 24px);
+}
+
+.project-diagram {
+  width: 100%;
+  height: 100%;
+  min-height: 130px;
+  color: var(--text-primary);
+  background: radial-gradient(var(--border-color) 1px, transparent 1px) center / 14px 14px;
+}
+
+.project-diagram span svg:last-child {
+  box-sizing: content-box;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  border-radius: 16px;
+}
+
+.finance-art {
+  color: #18181b;
+  font-family: var(--font-mono);
+  background: radial-gradient(#e4e4e7 0.8px, transparent 1px) center / 14px 14px;
+}
+
+.wallet-pass {
+  transform-origin: 200px 150px;
+  transform: rotate(var(--tilt));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wallet-pass {
+    animation: elvioSpread 6s ease-in-out infinite;
+  }
+
+  .expense-row {
+    animation: expenseEntry 6s ease-in-out infinite;
+  }
+
+  .expense-ring {
+    animation: expenseSummary 6s ease-in-out infinite;
+    --arc: 80;
+  }
+
+  .expense-ring:last-child {
+    --arc: 49;
+  }
+
+  .project-diagram span svg:last-child {
+    animation: projectStep 5s ease-in-out infinite;
+  }
+
+  .project-diagram span:nth-child(2) svg:last-child {
+    animation-delay: 1s;
+  }
+
+  .project-diagram span:nth-child(3) svg:last-child {
+    animation-delay: 2s;
+  }
+}
+
+@keyframes elvioSpread {
+  0%, 100% { transform: rotate(0); }
+  30%, 75% { transform: rotate(var(--tilt)); }
+}
+
+@keyframes expenseEntry {
+  0%, 80%, 100% { opacity: 0; transform: translateX(-10px); }
+  12%, 70% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes expenseSummary {
+  0%, 100% { stroke-dashoffset: var(--arc); }
+  40%, 80% { stroke-dashoffset: 0; }
+}
+
+@keyframes projectStep {
+  0%, 40%, 100% { transform: translateY(0); }
+  20% { transform: translateY(-5px); border-color: currentColor; }
+}

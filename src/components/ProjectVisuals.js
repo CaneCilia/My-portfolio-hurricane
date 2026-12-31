@@ -1,3 +1,4 @@
+import { Camera, Database, Search, Image, Sprout, Thermometer, ScanFace, Scan, CheckCircle, ArrowRight, Plane, Ticket, IdCard, Receipt } from 'lucide-react';
 import React from 'react';
 
 /*
@@ -231,7 +232,49 @@ const VisionVisual = () => (
   </svg>
 );
 
+const WalletVisual = () => (
+  <svg className="viz finance-art" viewBox="0 0 400 200" aria-hidden="true">
+    {[Plane, Ticket, IdCard].map((Icon, i) => (
+      <g key={i} className="wallet-pass" style={{ '--tilt': [-22, 22, 0][i] + 'deg' }}>
+        <rect x="112" y="49" width="176" height="106" rx="14" fill={i === 2 ? '#18181b' : '#eeeef1'} stroke="#71717a" />
+        <g color={i === 2 ? 'white' : '#27272a'}>
+          <Icon x="126" y="63" size={26} strokeWidth={1.4} />
+          <path d="M164 72h60m-60 9h34M128 133h73" stroke="currentColor" strokeWidth="3" opacity=".55" />
+          <text x="270" y="136" textAnchor="end" fill="currentColor" fontSize="10" letterSpacing="2">ELVIO</text>
+        </g>
+      </g>
+    ))}
+  </svg>
+);
+
+const ExpenseVisual = () => (
+  <svg className="viz finance-art" viewBox="0 0 400 200" aria-hidden="true">
+    <rect x="44" y="28" width="312" height="144" rx="16" fill="white" stroke="#d4d4d8" />
+    <Receipt x="65" y="45" size={18} />
+    <text x="92" y="58" fontSize="11" letterSpacing="2">EXPENSES</text>
+    {[86, 111, 136].map((y, i) => (
+      <g key={y} className="expense-row" style={{ animationDelay: i * 0.45 + 's' }}>
+        <circle cx="74" cy={y} r="5" fill={['#18181b','#71717a','#d4d4d8'][i]} />
+        <path d={`M90 ${y}h${[94, 68, 46][i]}`} stroke="#a1a1aa" strokeWidth="5" strokeLinecap="round" />
+      </g>
+    ))}
+    <g transform="rotate(-90 276 100)" fill="none" strokeWidth="17">
+      <circle cx="276" cy="100" r="44" stroke="#e4e4e7" />
+      <circle className="expense-ring" cx="276" cy="100" r="44" stroke="#71717a" pathLength="100" strokeDasharray="80 100" />
+      <circle className="expense-ring" cx="276" cy="100" r="44" stroke="#18181b" pathLength="100" strokeDasharray="49 100" />
+    </g>
+  </svg>
+);
+
+const diagrams = {
+  journal: [Camera, Database, Search],
+  soil: [Image, Thermometer, Sprout],
+  mask: [ScanFace, Scan, CheckCircle],
+};
+
 const visuals = {
+  wallet: WalletVisual,
+  expenses: ExpenseVisual,
   workflow: WorkflowVisual,
   analytics: AnalyticsVisual,
   signal: SignalVisual,
@@ -240,6 +283,18 @@ const visuals = {
 };
 
 const ProjectVisual = ({ variant }) => {
+  if (diagrams[variant]) {
+    return (
+      <div className="project-diagram" aria-hidden="true">
+        {diagrams[variant].map((Icon, i) => (
+          <span key={i}>
+            {i > 0 && <ArrowRight size={18} />}
+            <Icon size={36} strokeWidth={1.4} />
+          </span>
+        ))}
+      </div>
+    );
+  }
   const Visual = visuals[variant] || WorkflowVisual;
   return <Visual />;
 };

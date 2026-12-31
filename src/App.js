@@ -19,6 +19,7 @@ import './App.css';
 
 function App() {
   const [currentPage, setCurrentPage] = useState(() => {
+    if (window.location.hash === '#more-projects') return 'more-projects';
     return window.location.hash === '#contact' ? 'contact' : 'portfolio';
   });
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -29,7 +30,10 @@ function App() {
     };
 
     const handleHashChange = () => {
-      if (window.location.hash === '#contact') {
+      if (window.location.hash === '#more-projects') {
+        setCurrentPage('more-projects');
+        window.scrollTo(0, 0);
+      } else if (window.location.hash === '#contact') {
         setCurrentPage('contact');
         window.scrollTo(0, 0);
       } else {
@@ -103,6 +107,8 @@ function App() {
       <main className="main-content">
         {currentPage === 'contact' ? (
           <Contact />
+        ) : currentPage === 'more-projects' ? (
+          <Projects more onBack={() => navigateToSection('projects')} />
         ) : currentPage === 'certifications' ? (
           <AllCertifications onBack={() => navigateToSection('certifications')} />
         ) : (

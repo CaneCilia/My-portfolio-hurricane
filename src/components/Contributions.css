@@ -57,36 +57,6 @@
   object-fit: cover;
 }
 
-.github-badge-pulse {
-  position: absolute;
-  bottom: 4px;
-  right: 4px;
-  width: 14px;
-  height: 14px;
-  background-color: #22c55e;
-  border: 2px solid var(--bg-primary);
-  border-radius: 50%;
-}
-
-.github-badge-pulse::after {
-  content: '';
-  position: absolute;
-  top: -2px;
-  left: -2px;
-  width: 14px;
-  height: 14px;
-  border: 2px solid #22c55e;
-  border-radius: 50%;
-  animation: pulse 1.8s infinite ease-in-out;
-  opacity: 0.8;
-}
-
-@keyframes pulse {
-  0% { transform: scale(0.95); opacity: 0.8; }
-  50% { transform: scale(1.5); opacity: 0; }
-  100% { transform: scale(0.95); opacity: 0; }
-}
-
 .github-brand-label {
   display: inline-flex;
   align-items: center;

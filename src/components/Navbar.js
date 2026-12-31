@@ -17,6 +17,10 @@ const Navbar = ({ onTerminalToggle, currentPage, setCurrentPage }) => {
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
+    if (currentPage === 'more-projects') {
+      setActiveSection('projects');
+      return;
+    }
     if (currentPage === 'contact') {
       setActiveSection('contact');
       return;

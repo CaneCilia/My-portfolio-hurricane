@@ -1,19 +1,64 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Code2, Zap, ExternalLink, GitFork, Star, Users, BookOpen, Layers } from 'lucide-react';
 import { Github, Linkedin } from './BrandIcons';
 import './Contributions.css';
 
+async function getGitHub(path, signal) {
+  const response = await fetch(`https://api.github.com/${path}`, { signal });
+  if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
+  return response.json();
+}
+
+async function countStars(username, signal) {
+  let stars = 0;
+  for (let page = 1; ; page++) {
+    const repos = await getGitHub(
+      `users/${username}/repos?type=owner&per_page=100&page=${page}`, signal
+    );
+    stars += repos.reduce((sum, repo) => sum + repo.stargazers_count, 0);
+    if (repos.length < 100) return stars;
+  }
+}
+
+const username = 'CaneCilia';
+const chartUrl = `https://ghchart.rshah.org/8b5cf6/${username}?v=${Date.now()}`;
+
 const Contributions = () => {
+  const [stats, setStats] = useState({
+    repos: '…', stars: '…', followers: '…', commits: '…'
+  });
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    const update = (values) => {
+      if (!signal.aborted) setStats(previous => ({ ...previous, ...values }));
+    };
+    const refresh = () => {
+      getGitHub(`users/${username}`, signal)
+        .then(profile => update({ repos: profile.public_repos, followers: profile.followers }))
+        .catch(() => update({ repos: '—', followers: '—' }));
+      countStars(username, signal)
+        .then(stars => update({ stars }))
+        .catch(() => update({ stars: '—' }));
+      getGitHub(`search/commits?q=author:${username}&per_page=1`, signal)
+        .then(result => update({ commits: result.incomplete_results ? '—' : result.total_count }))
+        .catch(() => update({ commits: '—' }));
+    };
+    refresh();
+    const timer = setInterval(refresh, 10 * 60 * 1000);
+    return () => {
+      clearInterval(timer);
+      controller.abort();
+    };
+  }, []);
 
   const gitHubStats = {
-    username: "CaneCilia",
+    username,
     fullName: "Kanishkar R",
     bio: "Codebyte Crafter | AI & Automation Systems Architect",
-    avatarUrl: "https://github.com/CaneCilia.png",
-    repos: "24+",
-    stars: "15+",
-    followers: "12+",
-    commits: "480+"
+    avatarUrl: `https://github.com/${username}.png`,
+    ...stats
   };
 
   const otherProfiles = [
@@ -80,7 +125,6 @@ const Contributions = () => {
             <div className="github-profile-info">
               <div className="github-avatar-wrapper">
                 <img src={gitHubStats.avatarUrl} alt={gitHubStats.fullName} className="github-avatar" />
-                <span className="github-badge-pulse"></span>
               </div>
 
               <div className="github-user-meta">
@@ -139,7 +183,7 @@ const Contributions = () => {
                 </div>
                 <div className="github-stat-values">
                   <span className="github-stat-num">{gitHubStats.commits}</span>
-                  <span className="github-stat-label">Total Commits</span>
+                  <span className="github-stat-label" title="Public commits authored by this account and indexed by GitHub">Total Commits</span>
                 </div>
               </div>
             </div>
@@ -157,7 +201,7 @@ const Contributions = () => {
 
             <div className="github-chart-wrapper">
               <img
-                src={`https://ghchart.rshah.org/8b5cf6/${gitHubStats.username}?v=${Date.now()}`}
+                src={chartUrl}
                 alt={`${gitHubStats.username}'s GitHub Contribution Chart`}
                 className="github-chart-img"
               />
