@@ -4,10 +4,11 @@ import './Navbar.css';
 
 const navItems = [
   { id: 'home', label: 'Home' },
-  { id: 'education', label: 'Education' },
-  { id: 'internships', label: 'Internships' },
-  { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
+  { id: 'internships', label: 'Experience' },
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'publications', label: 'Research' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -41,11 +42,12 @@ const Navbar = ({ onTerminalToggle, currentPage, setCurrentPage }) => {
 
       // Section tracking for active highlights
       const scrollPosition = window.scrollY + 120;
+      setActiveSection('');
       for (const item of navItems) {
         if (item.id === 'contact') continue;
         const element = document.getElementById(item.id);
         if (element) {
-          const top = element.offsetTop;
+          const top = element.getBoundingClientRect().top + window.scrollY;
           const height = element.offsetHeight;
           if (scrollPosition >= top && scrollPosition < top + height) {
             setActiveSection(item.id);

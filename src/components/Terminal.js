@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Minimize2, Maximize2, X, CornerDownLeft, Sparkles, Sun, Moon } from 'lucide-react';
-import { PORTFOLIO_DB, FULL_CONTEXT, PROFILE, format } from '../data/portfolio';
+import { PORTFOLIO_DB, PROFILE, format } from '../data/portfolio';
 import './Terminal.css';
 
 /* Words that match every document and so carry no retrieval signal. */
@@ -22,7 +22,6 @@ const retrieveContext = (query) => {
   if (words.length === 0) {
     const about = PORTFOLIO_DB.find((d) => d.id === 'about');
     return {
-      context: `[${about.title}]\n${about.content}`,
       targetSection: about.section,
       matched: true,
       top: about,
@@ -55,85 +54,27 @@ const retrieveContext = (query) => {
   const relevant = scored.filter((d) => d.score > 0);
 
   if (relevant.length === 0) {
-    return { context: '', targetSection: null, matched: false };
+    return { targetSection: null, matched: false };
   }
 
-  const context = relevant
-    .slice(0, 2)
-    .map((d) => `[${d.title}]\n${d.content}`)
-    .join('\n\n');
-
   return {
-    context,
     targetSection: relevant[0].score >= 6 ? relevant[0].section : null,
     matched: true,
     top: relevant[0],
   };
 };
 
-// API Call to Gemini Live LLM
-const GEMINI_MODEL = 'gemini-3.5-flash';
-
-/* A key from the build-time env, or one the visitor saved via `setkey`. */
-const resolveApiKey = () => {
-  const key = process.env.REACT_APP_GEMINI_API_KEY || localStorage.getItem('gemini_api_key');
-  if (!key || !key.trim() || key === 'your_gemini_api_key_here') return null;
-  return key.trim();
-};
-
-const callGeminiAPI = async (query, context, apiKey) => {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
-
-  /*
-   * Retrieved sections come first; the full portfolio follows as a backstop so
-   * cross-section questions ("which project used Flutter?") still resolve
-   * against real data instead of the model's imagination.
-   */
-  const systemInstruction = `You are ${PROFILE.name}'s AI Portfolio Copilot, embedded in his interactive terminal.
-
-Answer ONLY from the portfolio data below. It is the complete and authoritative record.
-If something is not in the data, say plainly that it is not in the portfolio — never invent.
-
-${context ? `MOST RELEVANT SECTIONS:\n${context}\n\n` : ''}FULL PORTFOLIO:
-${FULL_CONTEXT}
-
-Style: casual, friendly, conversational, and extremely brief (typically 1-2 short sentences, under 35 words). Answer like a relaxed peer developer. No large paragraphs, no bullet lists unless specifically asked, no bold text. Keep it concise, direct, and casual.`;
-
-  const response = await fetch(url, {
+async function askPortfolio(query) {
+  const response = await fetch('/api/portfolio', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ role: 'user', parts: [{ text: query }] }],
-      systemInstruction: { parts: [{ text: systemInstruction }] },
-      generationConfig: {
-        /* Generous ceiling: this model reasons before answering, and a tight
-           cap gets spent on thinking, returning a candidate with no text. */
-        maxOutputTokens: 2048,
-        temperature: 0.2,
-      },
-    }),
+    body: JSON.stringify({ query }),
+    signal: AbortSignal.timeout(12000),
   });
-
-  if (!response.ok) {
-    const errorData = await response.json().catch(() => ({}));
-    throw new Error(errorData?.error?.message || `HTTP ${response.status} ${response.statusText}`);
-  }
-
-  const data = await response.json();
-  const candidate = data?.candidates?.[0];
-  const text = candidate?.content?.parts?.map((p) => p.text).filter(Boolean).join('') || '';
-
-  if (!text) {
-    const reason = candidate?.finishReason || data?.promptFeedback?.blockReason;
-    throw new Error(
-      reason === 'MAX_TOKENS'
-        ? 'response exceeded the token budget'
-        : `empty response from Gemini${reason ? ` (${reason})` : ''}`
-    );
-  }
-
-  return text.trim();
-};
+  if (!response.ok) return null;
+  const { answer } = await response.json();
+  return answer;
+}
 
 const Terminal = ({ isOpen, onClose, navigateToSection }) => {
   const [history, setHistory] = useState([
@@ -151,14 +92,10 @@ const Terminal = ({ isOpen, onClose, navigateToSection }) => {
   const inputRef = useRef(null);
 
   useEffect(() => {
+    try { localStorage.removeItem('gemini_api_key'); } catch { /* Storage may be disabled. */ }
     setHistory([
       { text: `Portfolio session ready — ${PORTFOLIO_DB.length} sections indexed.`, type: 'system' },
-      resolveApiKey()
-        ? { text: `Live mode (${GEMINI_MODEL}). Ask anything about the portfolio, or type 'help'.`, type: 'ai-welcome' }
-        : {
-            text: "Local mode — answers come straight from the portfolio data. Type 'setkey <gemini-api-key>' for conversational replies.",
-            type: 'ai-welcome',
-          },
+      { text: "Ask about my work, or type 'help' to see commands.", type: 'ai-welcome' },
     ]);
   }, []);
 
@@ -175,8 +112,6 @@ const Terminal = ({ isOpen, onClose, navigateToSection }) => {
       '  certifications - Credentials earned\n' +
       '  events         - Events organised\n' +
       '  contact        - Contact details & profiles\n' +
-      '  setkey <key>   - Connect to a live Gemini LLM\n' +
-      '  removekey      - Remove the saved API key\n' +
       '  clear          - Clear the terminal\n' +
       '  history        - Print executed inputs\n\n' +
       "Tip: plain questions work too — 'what is his CGPA?', 'which project used Flutter?'",
@@ -215,10 +150,7 @@ const Terminal = ({ isOpen, onClose, navigateToSection }) => {
     const { targetSection, matched, top } = retrieveContext(query);
 
     if (matched) {
-      return { 
-        text: `Found something! Check out the "${top.title}" section. I've automatically scrolled the page there for you.`, 
-        action: targetSection 
-      };
+      return { text: top.content, action: targetSection };
     }
 
     const q = query.toLowerCase();
@@ -236,9 +168,15 @@ const Terminal = ({ isOpen, onClose, navigateToSection }) => {
     };
   };
 
-  const handleCommand = (cmdText) => {
+  const handleCommand = async (cmdText) => {
     const trimmedCmd = cmdText.trim();
     if (trimmedCmd === '') return;
+
+    if (/^setkey\b/i.test(trimmedCmd)) {
+      setInput('');
+      setHistory(prev => [...prev, { text: 'Keys are configured on the server. Never enter a key here.', type: 'system' }]);
+      return;
+    }
 
     // Add to input history list
     const newCmdHistory = [...cmdHistory, cmdText];
@@ -263,72 +201,26 @@ const Terminal = ({ isOpen, onClose, navigateToSection }) => {
       return;
     }
 
-    // Set Gemini Key Command
-    if (lowerCmd.startsWith('setkey ')) {
-      const key = trimmedCmd.substring(7).trim();
-      if (key) {
-        localStorage.setItem('gemini_api_key', key);
-        setHistory([...updatedHistory, { text: `Key saved. Live mode active (${GEMINI_MODEL}).`, type: 'system' }]);
-      } else {
-        setHistory([...updatedHistory, { text: 'Usage: setkey <your-gemini-api-key>', type: 'error' }]);
-      }
-      return;
-    }
-
-    // Remove Gemini Key Command
-    if (lowerCmd === 'removekey') {
-      localStorage.removeItem('gemini_api_key');
-      setHistory([...updatedHistory, { text: 'Key removed. Back to local mode.', type: 'system' }]);
-      return;
-    }
-
-    // AI Processing with loader state
-    setIsThinking(true);
-
-    const apiKey = resolveApiKey();
-    const { context, targetSection } = retrieveContext(trimmedCmd);
-
-    const goTo = (section, note) => {
+    const goTo = (section) => {
       if (!section || !navigateToSection) return;
       navigateToSection(section);
-      setHistory((prev) => [...prev, { text: `Navigated to #${section}${note ? ` ${note}` : ''}.`, type: 'system' }]);
+      setHistory((prev) => [...prev, { text: `Navigated to #${section}.`, type: 'system' }]);
     };
 
     // Execute static CLI command directly if matched
-    if (staticCommands[lowerCmd]) {
+    if (Object.hasOwn(staticCommands, lowerCmd)) {
       const doc = PORTFOLIO_DB.find((d) => d.id === lowerCmd);
 
       setHistory((prev) => [...prev, { text: staticCommands[lowerCmd], type: 'output', isAI: false }]);
       setIsThinking(false);
       goTo(doc?.section);
-    } else if (apiKey) {
-      // Live Gemini call, grounded on the retrieved portfolio sections
-      callGeminiAPI(trimmedCmd, context, apiKey)
-        .then((geminiResponse) => {
-          setHistory((prev) => [...prev, { text: geminiResponse, type: 'output', isAI: true }]);
-          goTo(targetSection, '(matched section)');
-        })
-        .catch((err) => {
-          /* Never leave the question unanswered — fall back to the local data. */
-          const local = getLocalAIResponse(trimmedCmd);
-          setHistory((prev) => [
-            ...prev,
-            { text: `Gemini unavailable: ${err.message}. Answering from local data.`, type: 'error' },
-            { text: local.text, type: 'output', isAI: true },
-          ]);
-          goTo(local.action);
-        })
-        .finally(() => {
-          setIsThinking(false);
-        });
     } else {
-      // Offline: answer straight from the portfolio data
-      setTimeout(() => {
-        const local = getLocalAIResponse(trimmedCmd);
-        setHistory((prev) => [...prev, { text: local.text, type: 'output', isAI: true }]);
-        goTo(local.action);
-        setIsThinking(false);
-      }, 300);
+      setIsThinking(true);
+      const local = getLocalAIResponse(trimmedCmd);
+      const answer = await askPortfolio(trimmedCmd).catch(() => null);
+      setHistory(prev => [...prev, { text: answer || local.text, type: 'output', isAI: Boolean(answer) }]);
+      goTo(local.action);
+      setIsThinking(false);
     }
   };
 

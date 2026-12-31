@@ -184,7 +184,8 @@
 
 @media (max-width: 768px) {
   .job-details-grid {
-    display: none;
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
   .internship-timeline-item {
     padding-left: 48px;
@@ -282,3 +283,12 @@
     border-radius: 10px;
   }
 }
+
+.job-more summary {
+  cursor: pointer;
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+}
+
+.job-more[open] summary { margin-bottom: 18px; }
+.internship-timeline-item { margin-bottom: 24px; }

@@ -9,7 +9,7 @@
  * portfolio changes.
  */
 
-export const PROFILE = {
+const PROFILE = {
   name: 'Kanishkar R',
   headline: 'Artificial Intelligence & Machine Learning engineering student',
   summary:
@@ -22,7 +22,7 @@ export const PROFILE = {
   metrics: ['10+ projects completed', '3+ developer programs', '5+ certifications'],
 };
 
-export const CONTACT = {
+const CONTACT = {
   email: 'kanew.gdg@gmail.com',
   phone: '+91 70109 99821',
   location: 'Salem, Tamil Nadu, India',
@@ -30,7 +30,7 @@ export const CONTACT = {
   linkedin: 'https://www.linkedin.com/in/kanishkar42/',
 };
 
-export const EDUCATION = [
+const EDUCATION = [
   {
     degree: 'B.E Artificial Intelligence and Machine Learning',
     institution: 'Sona College of Technology, Salem',
@@ -48,7 +48,7 @@ export const EDUCATION = [
   },
 ];
 
-export const INTERNSHIPS = [
+const INTERNSHIPS = [
   {
     role: 'AI Engineer Intern',
     company: 'Space Marvel AI',
@@ -75,47 +75,12 @@ export const INTERNSHIPS = [
   },
 ];
 
-export const PROJECTS = [
-  {
-    title: 'AI Powered Flight Assistant for NORDO Aviation',
-    domain: 'Agentic AI',
-    tech: ['Python', 'LangGraph', 'Gemini', 'RAG', 'FastAPI', 'Flutter', 'Firebase'],
-    detail:
-      'An agentic cockpit assistant for NORDO (No Radio Communication) scenarios. Assists pilots with emergency procedures, airport information, checklist retrieval and contextual decision support using Retrieval-Augmented Generation, with LangGraph orchestration and a Flutter dashboard.',
-  },
-  {
-    title: 'Intelligent Meeting Feedback System & Quality Tracker',
-    domain: 'Generative AI',
-    tech: ['React', 'Node.js', 'MongoDB', 'Microsoft Entra ID', 'Express'],
-    detail:
-      'A platform that evaluates meetings, tracks participant engagement and generates actionable feedback reports, secured with Microsoft Entra ID authentication.',
-  },
-  {
-    title: 'AI/ML Predictive Maintenance System for EVs & IC Engines',
-    domain: 'Machine Learning',
-    tech: ['Python', 'TensorFlow', 'Machine Learning', 'Flask', 'Pandas'],
-    detail:
-      'Analyses vehicle sensor data to predict failures before breakdowns occur in electric and internal combustion vehicles, served through a Flask API.',
-    repo: 'https://github.com/CaneCilia/Ev-predictive-Maintenance-System-using-AIML',
-  },
-  {
-    title: 'YouTube Copyright Analysis Chatbot',
-    domain: 'Generative AI',
-    tech: ['Python', 'Streamlit', 'Gemini', 'YouTube API', 'NLP'],
-    detail:
-      'Evaluates YouTube videos for copyright risk by analysing metadata and content indicators, combining API data with LLM reasoning in a Streamlit chatbot.',
-    repo: 'https://github.com/CaneCilia/yt-copyright-chatbot-predictor',
-  },
-  {
-    title: 'Image Captioning using YOLOv5 & BiLSTM',
-    domain: 'Computer Vision',
-    tech: ['YOLOv5', 'BiLSTM', 'PyTorch', 'Deep Learning', 'OpenCV'],
-    detail:
-      'Combines YOLOv5 object detection with a BiLSTM sequence model to generate context-aware natural language captions for images.',
-  },
-];
+const { allProjects } = require('./projects');
+const PROJECTS = allProjects.map(({ title, category, technologies, desc }) => ({
+  title, domain: category, tech: technologies, detail: desc,
+}));
 
-export const PUBLICATIONS = [
+const PUBLICATIONS = [
   {
     title: 'AI-Powered Flight Assistant for NORDO Aviation',
     venue: "ICCISS'26 – Computational Intelligence, Security and Systems",
@@ -136,7 +101,7 @@ export const PUBLICATIONS = [
   },
 ];
 
-export const CERTIFICATIONS = [
+const CERTIFICATIONS = [
   { name: 'Oracle Cloud Infrastructure AI Foundations Associate', org: 'Oracle', date: 'Oct 2025' },
   { name: 'Machine Learning Operations (MLOps) for Generative AI', org: 'Google', date: 'Jul 2025' },
   { name: 'Use Machine Learning APIs on Google Cloud', org: 'Google', date: 'Jun 2025' },
@@ -149,7 +114,7 @@ export const CERTIFICATIONS = [
   { name: 'UiPath Automation Explorer Training', org: 'UiPath', date: 'Oct 2024' },
 ];
 
-export const SKILLS = [
+const SKILLS = [
   { group: 'Languages', items: ['Python', 'Java', 'C', 'Data Structures & Algorithms'] },
   { group: 'AI Systems', items: ['Machine Learning', 'AI Agents', 'RAG Pipelines', 'LangChain'] },
   { group: 'Backend & Embedded', items: ['REST APIs', 'Embedded Systems', 'Arduino'] },
@@ -158,7 +123,7 @@ export const SKILLS = [
   { group: 'Delivery', items: ['Git & GitHub', 'CI/CD', 'Debugging & QA'] },
 ];
 
-export const EVENTS = [
+const EVENTS = [
   {
     title: "Appathon '25",
     role: 'Event Organizer',
@@ -180,7 +145,7 @@ export const EVENTS = [
 
 const bullet = (lines) => lines.map((l) => `  ${l}`).join('\n');
 
-export const format = {
+const format = {
   about: () =>
     `${PROFILE.name} — ${PROFILE.headline}\n\n${PROFILE.summary}\n\nHow he works: ${PROFILE.approach}\nGoal: ${PROFILE.vision}\nBased in ${PROFILE.location}.`,
 
@@ -233,7 +198,7 @@ export const format = {
  * Retrieval documents. `section` is the anchor id on the page, so a strong
  * match can also scroll the user to the relevant part of the portfolio.
  */
-export const PORTFOLIO_DB = [
+const PORTFOLIO_DB = [
   {
     id: 'about',
     section: 'about',
@@ -252,7 +217,7 @@ export const PORTFOLIO_DB = [
     id: 'projects',
     section: 'projects',
     title: 'Projects',
-    keywords: 'projects work built portfolio nordo aviation flight assistant meeting feedback predictive maintenance ev youtube copyright chatbot image captioning yolo bilstm',
+    keywords: 'projects work built portfolio ' + PROJECTS.map(p => p.title.toLowerCase()).join(' '),
     content: format.projects(),
   },
   {
@@ -304,4 +269,9 @@ export const PORTFOLIO_DB = [
 ];
 
 /* The full portfolio, for grounding the LLM on cross-section questions. */
-export const FULL_CONTEXT = PORTFOLIO_DB.map((d) => `[${d.title}]\n${d.content}`).join('\n\n');
+const FULL_CONTEXT = PORTFOLIO_DB.map((d) => `[${d.title}]\n${d.content}`).join('\n\n');
+
+module.exports = {
+  PROFILE, CONTACT, EDUCATION, INTERNSHIPS, PROJECTS, PUBLICATIONS,
+  CERTIFICATIONS, SKILLS, EVENTS, format, PORTFOLIO_DB, FULL_CONTEXT,
+};

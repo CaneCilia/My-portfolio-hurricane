@@ -455,7 +455,7 @@
 
 .system-card:hover .card-desc {
   opacity: 1;
-  max-height: 60px;
+  max-height: none;
   margin-bottom: 16px;
 }
 
@@ -1522,7 +1522,7 @@
   /* Touch devices never hover — the copy must always be readable. */
   .card-desc {
     opacity: 1;
-    max-height: 60px;
+    max-height: none;
     margin-bottom: 16px;
   }
 
@@ -1602,7 +1602,7 @@
 
   .card-desc {
     opacity: 1;
-    max-height: 60px;
+    max-height: none;
   }
 }
 
@@ -1706,4 +1706,36 @@
 @keyframes projectStep {
   0%, 40%, 100% { transform: translateY(0); }
   20% { transform: translateY(-5px); border-color: currentColor; }
+}
+
+.case-screenshot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  height: 100%;
+  padding: 10px;
+  font-size: var(--fs-body-sm);
+}
+.case-screenshot img { max-height: 100%; max-width: 50%; object-fit: contain; }
+.case-screenshot:hover { text-decoration: underline; }
+
+@media (max-width: 850px) {
+  .projects-filters {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    border: none;
+    border-radius: 0;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .filter-indicator { display: none; }
+  .filter-pill { padding: 10px 14px; border: 1px solid var(--border-color); }
+  .filter-pill.active { background: var(--text-primary); }
+}
+
+@media (max-width: 850px) {
+  .system-card .card-preview { margin-bottom: 18px; }
+  .system-card .card-desc { display: none; }
 }

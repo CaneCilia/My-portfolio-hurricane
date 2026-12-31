@@ -333,7 +333,7 @@ const RADIUS_DESKTOP = 46;
 const RADIUS_MOBILE = 30;
 
 const MOBILE_TOP = 88;
-const MOBILE_STEP = 80;
+const MOBILE_STEP = 116;
 const MOBILE_PAD = 84;
 
 const rad = (deg) => (deg * Math.PI) / 180;
@@ -386,13 +386,13 @@ const ringLayout = (members, world) => {
   return map;
 };
 
-/* Mobile: a vertical spine with an organic horizontal drift. */
+/* Mobile: keep the core centered and arrange the other skills in pairs. */
 const spineLayout = (members, world) => {
   const map = { python: { x: world.w / 2, y: MOBILE_TOP } };
   members.forEach((n, i) => {
     map[n.id] = {
-      x: world.w / 2 + Math.sin(i * 1.35 + 0.6) * (world.w / 2 - 68),
-      y: MOBILE_TOP + (i + 1) * MOBILE_STEP
+      x: world.w * (i % 2 ? 0.75 : 0.25),
+      y: MOBILE_TOP + (Math.floor(i / 2) + 1) * MOBILE_STEP
     };
   });
   return map;
@@ -407,7 +407,7 @@ const buildLayout = (activeCat, isMobile, containerW) => {
   if (isMobile) {
     const world = {
       w: Math.max(292, Math.min(containerW, 460)),
-      h: MOBILE_TOP + members.length * MOBILE_STEP + MOBILE_PAD
+      h: MOBILE_TOP + Math.ceil(members.length / 2) * MOBILE_STEP + MOBILE_PAD
     };
     const positions = spineLayout(members, world);
     NODES.forEach((n) => {

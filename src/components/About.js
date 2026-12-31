@@ -7,9 +7,9 @@ const SLIDES = [
     icon: <User className="slide-icon text-dark" size={32} />,
     title: "Who I Am",
     statement:
-      "I'm an Artificial Intelligence & Machine Learning engineering student who enjoys transforming ideas into practical software solutions that solve real-world problems.",
+      "I’m Kanishkar, a developer from Salem. My background is in artificial intelligence and machine learning, and I build mobile apps and automation tools.",
     subtext:
-      "Driven by curiosity, continuous learning, and a passion for building impactful applications.",
+      "Away from the keyboard, I enjoy building PCs and organizing technical events.",
     badge: "Identity"
   },
   {
@@ -58,6 +58,7 @@ const About = () => {
 
   // Auto-scroll effect: advances every 5 seconds unless active dragging is occurring
   useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     const interval = setInterval(() => {
       if (!isDragging) {
         setActiveSlide((prev) => (prev + 1) % SLIDES.length);

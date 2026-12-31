@@ -84,9 +84,9 @@ const Internships = () => {
   return (
     <section id="internships" className="internships-section">
       <div className="section-header">
-        <h2 className="section-title">Internships</h2>
+        <h2 className="section-title">Professional Experience</h2>
         <p className="section-subtitle">
-          My professional background and industrial software development experience.
+          Internships in AI engineering, Android development and healthcare software.
         </p>
       </div>
 
@@ -137,36 +137,39 @@ const Internships = () => {
                 ))}
               </div>
 
-              <div className="job-details-grid">
-                <div className="job-details-col">
-                  <h5 className="job-details-title">
-                    <Cpu size={14} /> Responsibilities
-                  </h5>
-                  <ul className="job-list">
-                    {job.responsibilities.map((resp, rIdx) => (
-                      <li key={rIdx}>{resp}</li>
-                    ))}
-                  </ul>
+              <details className="job-more">
+                <summary>Responsibilities and outcomes</summary>
+                <div className="job-details-grid">
+                  <div className="job-details-col">
+                    <h5 className="job-details-title">
+                      <Cpu size={14} /> Responsibilities
+                    </h5>
+                    <ul className="job-list">
+                      {job.responsibilities.map((resp, rIdx) => (
+                        <li key={rIdx}>{resp}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="job-details-col">
+                    <h5 className="job-details-title">
+                      <Award size={14} /> Achievements
+                    </h5>
+                    <ul className="job-list text-accent">
+                      {job.achievements.map((ach, aIdx) => (
+                        <li key={aIdx}>{ach}</li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
 
-                <div className="job-details-col">
+                <div className="job-learnings-row">
                   <h5 className="job-details-title">
-                    <Award size={14} /> Achievements
+                    <BookOpen size={14} /> Key Learnings
                   </h5>
-                  <ul className="job-list text-accent">
-                    {job.achievements.map((ach, aIdx) => (
-                      <li key={aIdx}>{ach}</li>
-                    ))}
-                  </ul>
+                  <p className="job-learnings-text">{job.learnings}</p>
                 </div>
-              </div>
-
-              <div className="job-learnings-row">
-                <h5 className="job-details-title">
-                  <BookOpen size={14} /> Key Learnings
-                </h5>
-                <p className="job-learnings-text">{job.learnings}</p>
-              </div>
+              </details>
 
             </div>
           </div>

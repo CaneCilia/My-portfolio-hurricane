@@ -17,6 +17,20 @@ An accepted message means Resend returned a message ID. Inbox delivery can
 still fail. Check the provider's delivery logs for bounces. If the request
 fails, the page preserves the draft and offers a direct email link.
 
+## Portfolio terminal
+
+The terminal reads the same project catalog as the archive. Commands and local
+answers work without credentials. For optional live replies, configure
+`GEMINI_API_KEY` on the server and optionally set `GEMINI_MODEL`. Remove the
+old `REACT_APP_GEMINI_API_KEY` variable and rotate any key included in a
+previous public build. Set provider quotas before enabling the public endpoint.
+Restart the development server after changing local variables or API routes.
+
+Case study links use `#projects/nordo` or `#more-projects/dayframe`.
+The mobile screenshots come from the public
+[ElevenExpense](https://github.com/CaneCilia/ElevenExpense-Tracker)
+and [DayFrame](https://github.com/CaneCilia/DayFrame-Momentary-app) repositories.
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
