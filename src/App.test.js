@@ -1,6 +1,8 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
-import { PROJECTS } from './data/portfolio';
+import Skills from './components/Skills';
+import { allProjects } from './data/projects';
+import { PROJECTS, SKILLS } from './data/portfolio';
 
 beforeAll(() => {
   window.matchMedia = query => ({
@@ -48,4 +50,25 @@ test('a shared case opens directly and Escape restores the archive', () => {
   expect(screen.queryByRole('dialog')).toBeNull();
   expect(window.location.hash).toBe('#more-projects');
   expect(screen.getByLabelText('Open case study: DayFrame')).toHaveFocus();
+});
+
+test('skill groups disclose tools and link to existing case studies', () => {
+  render(<Skills />);
+  const browser = within(screen.getByRole('region', { name: 'My Skills' }));
+  const buttons = browser.getAllByRole('button');
+  expect(buttons).toHaveLength(SKILLS.length);
+  for (const [index, skill] of SKILLS.entries()) {
+    const button = buttons[index];
+    if (index) fireEvent.click(button);
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    expect(browser.getAllByRole('region')).toHaveLength(1);
+    expect(browser.getByRole('region')).toHaveAccessibleName(skill.group);
+    for (const tool of skill.items) expect(screen.getByText(tool)).toBeVisible();
+    for (const [id, label] of skill.examples) {
+      expect(allProjects.some(project => project.id === id)).toBe(true);
+      expect(screen.getByText(label)).toHaveAttribute('href', '#more-projects/' + id);
+    }
+  }
+  fireEvent.click(buttons[buttons.length - 1]);
+  expect(browser.queryByRole('region')).toBeNull();
 });

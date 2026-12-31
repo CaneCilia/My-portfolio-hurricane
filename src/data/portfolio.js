@@ -115,12 +115,69 @@ const CERTIFICATIONS = [
 ];
 
 const SKILLS = [
-  { group: 'Languages', items: ['Python', 'Java', 'C', 'Data Structures & Algorithms'] },
-  { group: 'AI Systems', items: ['Machine Learning', 'AI Agents', 'RAG Pipelines', 'LangChain'] },
-  { group: 'Backend & Embedded', items: ['REST APIs', 'Embedded Systems', 'Arduino'] },
-  { group: 'Interfaces', items: ['Android Studio', 'Flutter', 'Node.js'] },
-  { group: 'Data & Cloud', items: ['MongoDB', 'AWS', 'Google Cloud'] },
-  { group: 'Delivery', items: ['Git & GitHub', 'CI/CD', 'Debugging & QA'] },
+  {
+    id: 'ai',
+    group: 'Applied AI',
+    items: ['Python', 'AI Agents', 'RAG', 'LangGraph', 'LangChain', 'Gemini'],
+    headline: 'Finding the right context',
+    description: 'I build assistants that look up relevant material before answering a question. In my aviation prototype, that means retrieving a checklist from flight manuals.',
+    examples: [
+      ['nordo', 'Retrieving checklists for a simulated loss of radio contact'],
+      ['copyright-chatbot', 'Exploring copyright questions about YouTube videos'],
+    ],
+  },
+  {
+    id: 'ml',
+    group: 'Machine learning',
+    items: ['TensorFlow', 'PyTorch', 'OpenCV', 'Pandas', 'YOLOv5'],
+    headline: 'Working with images and sensor data',
+    description: 'I use models to spot patterns in engine readings and to describe images. For image captioning, I paired an object detector with a sequence model that generates a sentence.',
+    examples: [
+      ['image-captioning', 'Turning detected objects into image captions'],
+      ['predictive-maintenance', 'Identifying potential engine faults'],
+    ],
+  },
+  {
+    id: 'apps',
+    group: 'Web & mobile',
+    items: ['React', 'React Native', 'TypeScript', 'Flutter', 'Expo', 'Android Studio', 'Java'],
+    headline: 'Building for everyday routines',
+    description: 'I design mobile apps around a task someone repeats. In DayFrame, the daily action is taking one photo. In ElevenExpense, it’s logging a purchase, even without a connection.',
+    examples: [
+      ['dayframe', 'Keeping a daily photo journal'],
+      ['eleven-expense', 'Recording expenses offline'],
+    ],
+  },
+  {
+    id: 'services',
+    group: 'APIs & databases',
+    items: ['REST APIs', 'FastAPI', 'Node.js', 'Express', 'MongoDB', 'SQLite', 'Firebase'],
+    headline: 'Deciding where data belongs',
+    description: 'I use a shared backend when a team needs to review feedback together. For a personal journal, local storage lets people search captions without sending them to a server.',
+    examples: [
+      ['meeting-quality', 'Collecting and reviewing meeting feedback'],
+      ['dayframe', 'Searching captions on the device with SQLite FTS5'],
+    ],
+  },
+  {
+    id: 'systems',
+    group: 'Programming & hardware',
+    items: ['C', 'Java', 'Python', 'Data Structures & Algorithms', 'Embedded Systems', 'Arduino'],
+    headline: 'From sensor inputs to software',
+    description: 'I’ve worked with Arduino prototypes, sensor calibration and interrupts. In Python, I use those same skills in handling inputs and checking data quality before a model runs.',
+    examples: [
+      ['predictive-maintenance', 'Preparing vehicle data for prediction'],
+      ['landone', 'Combining soil images with growing conditions'],
+    ],
+  },
+  {
+    id: 'delivery',
+    group: 'Cloud & delivery',
+    items: ['Google Cloud', 'AWS', 'Git & GitHub', 'CI/CD', 'Debugging & QA', 'Vercel'],
+    headline: 'Checking changes before release',
+    description: 'I use feature branches and pull requests to review changes. For this portfolio, I check the production build, test the navigation and inspect the preview at phone and desktop widths.',
+    examples: [],
+  },
 ];
 
 const EVENTS = [
